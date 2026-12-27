@@ -33,6 +33,9 @@ Edit `site.config.json`, then run `node build.mjs` (Node 18 or newer, no depende
 - `baseUrl` is the final address of the site. With it set, the build adds `canonical`, `hreflang`, `og:url` and `sitemap.xml`. While it is empty those are left out on purpose: a canonical tag pointing at the wrong address is worse than none.
 - `links` adds a Links section to both biography pages and a `sameAs` list to the structured data. Put the YouTube channel first.
 - `updated` is the date shown in the footer and used as `dateModified`.
+- `googleSiteVerification` and `bingSiteVerification` hold the codes from Google Search Console and Bing Webmaster Tools (the `content` value of their HTML tag). Each adds an ownership tag to every page.
+- `indexNowKey` writes a key file next to the pages. With it you can tell Bing and the other IndexNow search engines that a page changed, by opening
+  `https://api.indexnow.org/indexnow?url=PAGE_URL&key=KEY&keyLocation=SITE_URL/KEY.txt`.
 
 ## Change the text
 

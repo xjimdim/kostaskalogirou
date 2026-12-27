@@ -229,6 +229,9 @@ function head({ lang, dir, title, description, alternates, ld }) {
     for (const [hl, d] of Object.entries(alternates || {})) tags.push(`<link rel="alternate" hreflang="${hl}" href="${abs(d)}">`);
     tags.push(`<meta property="og:url" content="${abs(dir)}">`);
   }
+  // Ownership tags for Google Search Console and Bing Webmaster Tools.
+  if (cfg.googleSiteVerification) tags.push(`<meta name="google-site-verification" content="${esc(cfg.googleSiteVerification)}">`);
+  if (cfg.bingSiteVerification) tags.push(`<meta name="msvalidate.01" content="${esc(cfg.bingSiteVerification)}">`);
   const subset = lang === "el" ? "greek" : "latin";
   return `<!doctype html>
 <html lang="${lang}">
@@ -518,6 +521,11 @@ writeFileSync(
   join(OUT, "robots.txt"),
   `User-agent: *\nAllow: /\n\n${bots.map((b) => `User-agent: ${b}\nAllow: /\n`).join("\n")}${BASE ? `\nSitemap: ${abs("sitemap.xml")}\n` : ""}`
 );
+
+// IndexNow: the key file proves control of the site when telling Bing and
+// the other participating search engines that a page has changed.
+const INDEXNOW = /^[A-Za-z0-9-]{8,128}$/.test(cfg.indexNowKey || "") ? cfg.indexNowKey : "";
+if (INDEXNOW) writeFileSync(join(OUT, `${INDEXNOW}.txt`), INDEXNOW);
 
 if (BASE) {
   const url = (dir, alt) =>
