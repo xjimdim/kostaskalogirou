@@ -522,6 +522,13 @@ writeFileSync(
   `User-agent: *\nAllow: /\n\n${bots.map((b) => `User-agent: ${b}\nAllow: /\n`).join("\n")}${BASE ? `\nSitemap: ${abs("sitemap.xml")}\n` : ""}`
 );
 
+// Custom domain: GitHub Pages reads the domain from a CNAME file in the published folder.
+// It is written whenever baseUrl is not a github.io address.
+if (BASE) {
+  const host = new URL(BASE).hostname;
+  if (!host.endsWith(".github.io")) writeFileSync(join(OUT, "CNAME"), host);
+}
+
 // IndexNow: the key file proves control of the site when telling Bing and
 // the other participating search engines that a page has changed.
 const INDEXNOW = /^[A-Za-z0-9-]{8,128}$/.test(cfg.indexNowKey || "") ? cfg.indexNowKey : "";

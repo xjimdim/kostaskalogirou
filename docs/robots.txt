@@ -34,4 +34,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://xjimdim.github.io/kostaskalogirou/sitemap.xml
+Sitemap: https://kostaskalogirou.gr/sitemap.xml
