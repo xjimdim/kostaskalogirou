@@ -230,7 +230,8 @@ function head({ lang, dir, title, description, alternates, ld }) {
     tags.push(`<meta property="og:url" content="${abs(dir)}">`);
   }
   // Ownership tags for Google Search Console and Bing Webmaster Tools.
-  if (cfg.googleSiteVerification) tags.push(`<meta name="google-site-verification" content="${esc(cfg.googleSiteVerification)}">`);
+  // One code per Google account that should have access; a single string also works.
+  for (const code of [cfg.googleSiteVerification].flat().filter(Boolean)) tags.push(`<meta name="google-site-verification" content="${esc(code)}">`);
   if (cfg.bingSiteVerification) tags.push(`<meta name="msvalidate.01" content="${esc(cfg.bingSiteVerification)}">`);
   const subset = lang === "el" ? "greek" : "latin";
   return `<!doctype html>

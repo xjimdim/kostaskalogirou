@@ -2,7 +2,10 @@
   "baseUrl": "https://kostaskalogirou.gr",
   "links": [],
   "updated": "2026-12-27",
-  "googleSiteVerification": "RL33fuF0TkHPuG9aAvSBRAfy6LZiE0mbH57VQqfv99c",
+  "googleSiteVerification": [
+    "RL33fuF0TkHPuG9aAvSBRAfy6LZiE0mbH57VQqfv99c",
+    "nTZEfClhULbjJp4UQYYhaunXkeWNibYR7XD7-uCxSZs"
+  ],
   "bingSiteVerification": "",
   "indexNowKey": "dd8863fe4638c102aecc32289dedd85b"
 }
